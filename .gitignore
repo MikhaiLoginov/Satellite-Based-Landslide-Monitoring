@@ -1,0 +1,44 @@
+# Локальные данные, результаты запуска и запасные веса
+/HR-GLDD_run/data/
+/HR-GLDD_run/archive/
+*.npy
+*.npz
+*.tif
+*.tiff
+*.h5
+*.hdf5
+*.keras
+!/Weights/weights_Nepal.hdf5
+!/HR-GLDD_run/model/best.h5
+*.part
+*.zip
+*.7z
+*.tar*
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.log
+
+# Python, Conda и редакторы
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+env/
+.conda/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Локальные настройки и ключи
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+secrets.*

@@ -1,0 +1,13 @@
+name: landslide-hrgldd
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - numpy==1.26.4
+      - tensorflow==2.15.0
+      - keras==2.15.0
+      - h5py==3.10.0
+      - Pillow==11.3.0
