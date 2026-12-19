@@ -1,14 +1,11 @@
 """Проверка модели на HR-GLDD.
-
-python HR-GLDD_run/scripts/hrgldd.py           — сравнить исходную и дообученную модели
-python HR-GLDD_run/scripts/hrgldd.py --train   — заново провести дообучение
 """
 
 # 1 Библиотеки и функции для работы с моделью
 
 import csv
 import json
-import argparse
+import sys
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -121,10 +118,7 @@ def draw_examples(X_test, y_test, masks, f1):
     draw = ImageDraw.Draw(canvas)
 
     def label(x, y, text, size=24):
-        try:
-            font = ImageFont.truetype("arial.ttf", size)
-        except OSError:
-            font = ImageFont.truetype("DejaVuSans.ttf", size)
+        font = ImageFont.truetype("arial.ttf", size)
         draw.text((x, y), text, font=font, fill="#162840", anchor="mm")
 
     label(630, 38, "HR-GLDD   /   10-й, 50-й и 90-й процентили F1 по фрагментам", 32)
@@ -198,9 +192,7 @@ def evaluate():
 # 7 Запуск
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Сравнить две модели на HR-GLDD")
-    parser.add_argument("--train", action="store_true", help="Повторно обучить модель с заменой весов")
-    if parser.parse_args().train:
+    if "--train" in sys.argv:
         train()
     else:
         evaluate()

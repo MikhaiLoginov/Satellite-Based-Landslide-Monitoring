@@ -1,8 +1,4 @@
 """Дообучение ADSMS U-Net на снимках HR-GLDD.
-
-Запуск из корня проекта
-python HR-GLDD_run/scripts/run_hrgldd.py --train
-python HR-GLDD_run/scripts/hrgldd.py
 """
 
 # Библиотеки и параметры опыта
@@ -250,3 +246,5 @@ if __name__ == "__main__":
         train()
     else:
         print("Из корня проекта выполните python HR-GLDD_run/scripts/run_hrgldd.py --train")
+
+
